@@ -1,0 +1,158 @@
+GUION DE PRODUCCIÓN — "10 REPOS QUE REEMPLAZAN TU VIDA DIGITAL EN ALQUILER" (Ep. 2, estilo Pizarrón)
+=====================================================================================================
+
+DATOS VERIFICADOS (3/12/2026)
+- Estrellas vía GitHub API: Stirling-PDF 97,942 | Ghost 55,972 | Firefly III 25,393 |
+  Audiobookshelf 15,190 | Navidrome 25,135 | Vaultwarden 72,016 | Paperless-ngx 48,889 |
+  Home Assistant 92,689 | Jellyfin 60,002 | Nextcloud 37,708 | Activepieces 25,849 |
+  Umami 40,544 | Metabase 50,775
+- Precios verificados: Netflix Estándar $19.99/mes (aumento marzo 2026, help.netflix.com) |
+  Dropbox Plus $9.99/mes anual (dropbox.com/plans). El resto son precios de lista estables:
+  Acrobat Pro ~$22/mes | YNAB $109/año | Audible ~$14.95/mes | Spotify Familiar $19.99/mes |
+  1Password ~$2.99/mes | Evernote desde ~$10/mes | Microsoft 365 Personal ~$70/año | Substack 10%.
+- Formato: 1080p, 24 fps, fondo negro pizarrón, tipografía manuscrita, música ambiental.
+- Duración objetivo: ~6:00-6:45 con la narración de guion_pizarron_ep2_voz.txt
+  (911 palabras, ~1,457 tokens de entrada; todo cabe en 1 request del TTS).
+
+GRAMÁTICA VISUAL (heredada del Ep. 1)
+- Cajas con borde "a mano": ROJO = gasto/problema | CIAN = técnico | VERDE = victoria |
+  BLANCO = estructura | AMARILLO = destacado. Subtítulos grises para "vs X ($precio)".
+- Revelado progresivo: viñetas una a una, diagramas trazados de izquierda a derecha,
+  tachados que aparecen después, capturas de repo que se "encienden" en tarjeta blanca.
+- Cada sección de herramienta: panel "TOP N: NOMBRE" + "vs Competidor ($precio)" +
+  captura real del repo en tarjeta con desvanecido inferior + 3 viñetas (2 blancas,
+  1 cian) + check verde + mini-diagrama de 3 pasos + banda de impacto anual.
+- Cierre de cada panel: banda blanca "IMPACTO: $X USD / AÑO" (o equivalente).
+
+-----------------------------------------------------------------------------------------------------
+ESCENA 1 — HOOK: "TU VIDA DIGITAL EN ALQUILER" (0:00)
+NARRACIÓN: párrafo 1 del archivo de voz.
+VISUAL:
+  - Título manuscrito blanco + subrayado: "TU VIDA DIGITAL EN ALQUILER"
+  - Subtítulo gris: "La factura anual que nunca sumaste"
+  - Caja ROJA izquierda: "ESTADO DE CUENTA MENSUAL (TU VIDA DIGITAL)" con 5 ítems que se
+    escriben uno a uno: Netflix $19.99 · Spotify $19.99 · Audible $14.95 · Dropbox $9.99 ·
+    Contraseñas $2.99
+  - Estados: caja vacía → 2 ítems → 5 ítems → "$80 USD/mes" en rojo + óvalo rojo sobre
+    "MÁS DE $800 USD/AÑO" en cian → tachado rojo de los 5 ítems
+-----------------------------------------------------------------------------------------------------
+ESCENA 2 — LA REGLA + CAJA VERDE
+NARRACIÓN: párrafo 2.
+VISUAL:
+  - Caja VERDE derecha: "LA ALTERNATIVA: TU PROPIO SERVIDOR"
+    ✓ "Si es software en un servidor, el servidor es tuyo"
+    ✓ "Un VPS cuesta menos de $10/mes"
+    ✓ "Docker: un comando y funciona"
+  - Doodle enchufe→candado + "Soberanía" (como Ep. 1)
+  - Flecha hacia "TOP 10" que anuncia el conteo
+-----------------------------------------------------------------------------------------------------
+ESCENA 3 — TOP 10: STIRLING-PDF (97.9k★) vs Adobe Acrobat Pro (~$22/mes)
+  Viñetas: "· Divide, fusiona, comprime y convierte PDFs" (blanca) /
+  "· OCR en tu propio navegador, sin subir nada" (blanca) /
+  "· 50+ herramientas en un solo contenedor" (cian) /
+  "✓ Auto-hospedado: tus documentos jamás salen de tu PC" (verde)
+  Diagrama: "1. Subes PDF local → 2. Motor Stirling en tu servidor → 3. Descargas sin nube"
+  Banda: "IMPACTO: $264 USD/AÑO"
+-----------------------------------------------------------------------------------------------------
+ESCENA 4 — TOP 9: GHOST (56k★) vs Substack (10% de tus ingresos)
+  Viñetas: "· Blog + newsletter + membresías pagas" /
+  "· Publicas en tu propio dominio" / "· Diseño profesional sin código" (cian) /
+  "✓ Cero comisión: tus suscriptores y tus ingresos son tuyos" (verde)
+  Diagrama: "1. Escribes → 2. Tu dominio / Tu marca → 3. Membresías sin comisión"
+  Banda: "IMPACTO: EL 10% DE TODO LO QUE GANES"
+-----------------------------------------------------------------------------------------------------
+ESCENA 5 — TOP 8: FIREFLY III (25k★) vs YNAB ($109/año)
+  Viñetas: "· Presupuestos con reglas automáticas" /
+  "· Importación de extractos bancarios" / "· Reportes y gráficos en tu servidor" (cian) /
+  "✓ Finanzas claras sin suscripción anual" (verde)
+  Diagrama: "1. Extracto bancario → 2. Reglas automáticas → 3. Presupuesto claro"
+  Banda: "IMPACTO: $110 USD/AÑO"
+-----------------------------------------------------------------------------------------------------
+ESCENA 6 — TOP 7: AUDIOBOOKSHELF (15k★) vs Audible ($14.95/mes)
+  Viñetas: "· Audiolibros y podcasts en tu servidor" /
+  "· App móvil oficial con progreso sincronizado" /
+  "· Respaldo automático desde el teléfono" (cian) /
+  "✓ Tus audiolibros son tuyos, para siempre" (verde)
+  Diagrama: "1. Audiolibros propios → 2. Servidor en casa → 3. Todos tus dispositivos"
+  Banda: "IMPACTO: $179 USD/AÑO"
+-----------------------------------------------------------------------------------------------------
+ESCENA 7 — TOP 6: NAVIDROME (25k★) vs Spotify Familiar ($19.99/mes)
+  Viñetas: "· Tu música FLAC sin recompresión" /
+  "· Streaming desde tu propia nube" /
+  "· Compatible con decenas de reproductores" (cian) /
+  "✓ Sin anuncios, sin catálogos que desaparecen" (verde)
+  Diagrama: "1. Biblioteca FLAC → 2. Navidrome → 3. Cualquier altavoz"
+  Banda: "IMPACTO: $240 USD/AÑO"
+-----------------------------------------------------------------------------------------------------
+ESCENA 8 — TOP 5: VAULTWARDEN (72k★) vs 1Password (~$3/mes)
+  Viñetas: "· Servidor Bitwarden escrito en Rust" /
+  "· Corre hasta en una Raspberry Pi" /
+  "· Apps oficiales Bitwarden, cifrado E2E" (cian) /
+  "✓ Ninguna filtración masiva ajena te afecta" (verde)
+  Diagrama: "1. Contraseñas cifradas → 2. Tu mini-servidor → 3. Todos tus dispositivos"
+  Banda: "IMPACTO: $36 USD/AÑO + CERO FILTRACIONES"
+-----------------------------------------------------------------------------------------------------
+ESCENA 9 — TOP 4: PAPERLESS-NGX (49k★) vs Evernote (desde ~$10/mes)
+  Viñetas: "· Escanea, indexa y archiva documentos" /
+  "· OCR: todo queda buscable" /
+  "· Etiquetas, correspondientes y recordatorios" (cian) /
+  "✓ Tus documentos no entrenan la nube de nadie" (verde)
+  Diagrama: "1. Escaneas → 2. OCR local → 3. Archivo buscable"
+  Banda: "IMPACTO: $120 USD/AÑO"
+-----------------------------------------------------------------------------------------------------
+ESCENA 10 — TOP 3: HOME ASSISTANT (93k★) vs Ecosistemas cerrados
+  Viñetas: "· 3,000+ integraciones de todo fabricante" /
+  "· Escenas, rutinas y automatizaciones" /
+  "· Funciona SIN internet, en tu casa" (cian) /
+  "✓ Tu casa no le reporta a ninguna empresa" (verde)
+  Diagrama: "1. Tus dispositivos → 2. Automatización local → 3. Privacidad real"
+  Banda: "IMPACTO: NO ES PLATA, ES CONTROL"
+-----------------------------------------------------------------------------------------------------
+ESCENA 11 — TOP 2: JELLYFIN (60k★) vs Netflix Estándar ($19.99/mes, marzo 2026)
+  Viñetas: "· Tus películas y series en cualquier pantalla" /
+  "· Sin telemetría, sin licencias" /
+  "· Transcodifica con tu GPU" (cian) /
+  "✓ Tu biblioteca no cambia de región ni desaparece" (verde)
+  Diagrama: "1. Tu colección → 2. Servidor Jellyfin → 3. Todas tus pantallas"
+  Banda: "IMPACTO: $240 USD/AÑO"
+-----------------------------------------------------------------------------------------------------
+ESCENA 12 — TOP 1: NEXTCLOUD (38k★) vs Dropbox + Microsoft 365 (~$190/año)
+  Viñetas: "· Archivos, calendario y contactos" /
+  "· Suite de oficina y fotos en tu servidor" /
+  "· Apps móviles oficiales" (cian) /
+  "✓ Reemplaza varias suscripciones a la vez" (verde)
+  Diagrama: "1. Tus archivos → 2. TU nube → 3. Todos tus dispositivos"
+  Banda: "IMPACTO: $190 USD/AÑO + SOBERANÍA TOTAL"
+-----------------------------------------------------------------------------------------------------
+ESCENA 13 — LA VERDAD: DINERO vs TIEMPO
+NARRACIÓN: párrafo "la verdad incómoda".
+VISUAL:
+  - Título: "LA VERDAD DEL SELF-HOSTING: DINERO vs TIEMPO"
+  - Caja blanca: "Dejas de pagar con dinero → pagas con tiempo" + 3 viñetas
+    (configuras, actualizas, respaldas) + check verde "Soberanía total"
+  - Caja violeta: "¿CUÁNDO ELEGIR LA NUBE OFICIAL?" (sin equipo técnico, apoyas creadores)
+  - Terminal: "> docker compose up -d" + flecha amarilla "1 Comando"
+-----------------------------------------------------------------------------------------------------
+ESCENA 14 — MENCIONES HONORÍFICAS
+VISUAL: caja cian con 3 ítems en columnas:
+  Activepieces (25.8k★, vs Zapier: sin cobro por tarea) |
+  Umami (40.5k★, vs Google Analytics: sin cookies invasivas) |
+  Metabase (50.8k★, vs Tableau: BI sobre tu base de datos)
+-----------------------------------------------------------------------------------------------------
+ESCENA 15 — CIERRE + CTA
+NARRACIÓN: último párrafo.
+VISUAL:
+  - Caja verde: "EN 2027 YA NO ALQUILAS TU VIDA DIGITAL POR PARTES"
+  - "$ docker compose up -d" en cian + caja fuerte
+  - "SUSCRÍBETE: MÁS HERRAMIENTAS LIBRES EN PIZARRÓN" en rojo + subrayado
+-----------------------------------------------------------------------------------------------------
+
+NOTAS DE PRODUCCIÓN (para armar el video cuando llegue el audio)
+1. Capturas reales: re-capturar con navegador headless cada uno de los 10 repos al momento
+   de producir (las estrellas ya están verificadas en este guion).
+2. Sincronización: detectar pausas del WAV narrado y alinear cada sección TOP N al instante
+   en que la voz dice "Número N".
+3. Precios de pantalla: usar las cifras de este guion; re-verificar Netflix/Dropbox/Acrobat
+   el día de publicar (los precios cambian).
+4. Marca de agua SynthID del audio: es invisible e inaudible; al subir a YouTube, marcar
+   "Contenido alterado o sintético" (la voz es TTS) — no afecta monetización.

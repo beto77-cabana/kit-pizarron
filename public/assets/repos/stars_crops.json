@@ -1,0 +1,92 @@
+{
+ "stirling": {
+  "ok": true,
+  "fila_stars_rel": 0.203,
+  "starsLabel": "98.0k",
+  "tama\u00f1o": [
+   640,
+   200
+  ]
+ },
+ "ghost": {
+  "ok": true,
+  "fila_stars_rel": 0.203,
+  "starsLabel": "56.0k",
+  "tama\u00f1o": [
+   640,
+   200
+  ]
+ },
+ "firefly": {
+  "ok": true,
+  "fila_stars_rel": 0.201,
+  "starsLabel": "25.4k",
+  "tama\u00f1o": [
+   640,
+   200
+  ]
+ },
+ "shelf": {
+  "ok": true,
+  "fila_stars_rel": 0.203,
+  "starsLabel": "15.2k",
+  "tama\u00f1o": [
+   640,
+   200
+  ]
+ },
+ "navidrome": {
+  "ok": true,
+  "fila_stars_rel": 0.203,
+  "starsLabel": "25.2k",
+  "tama\u00f1o": [
+   640,
+   200
+  ]
+ },
+ "vault": {
+  "ok": true,
+  "fila_stars_rel": 0.203,
+  "starsLabel": "72.1k",
+  "tama\u00f1o": [
+   640,
+   200
+  ]
+ },
+ "paperless": {
+  "ok": true,
+  "fila_stars_rel": 0.203,
+  "starsLabel": "48.9k",
+  "tama\u00f1o": [
+   640,
+   200
+  ]
+ },
+ "hass": {
+  "ok": true,
+  "fila_stars_rel": 0.203,
+  "starsLabel": "92.7k",
+  "tama\u00f1o": [
+   640,
+   200
+  ]
+ },
+ "jellyfin": {
+  "ok": true,
+  "fila_stars_rel": 0.203,
+  "starsLabel": "60.0k",
+  "tama\u00f1o": [
+   640,
+   200
+  ]
+ },
+ "nextcloud": {
+  "ok": true,
+  "fila_stars_rel": 0.203,
+  "starsLabel": "37.7k",
+  "tama\u00f1o": [
+   640,
+   200
+  ]
+ }
+}

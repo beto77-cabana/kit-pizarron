@@ -1,0 +1,29 @@
+Haz la cuenta de todo lo que pagas por tu vida digital. Veinte dólares de Netflix. Veinte de Spotify Familiar. Quince de Audible. Diez de Dropbox. Tres de tu gestor de contraseñas. Ninguno parece grave. Pero juntos son casi ochenta dólares al mes: más de ochocientos al año en servicios que, en realidad, solo guardan tus cosas en un servidor ajeno.
+
+Hoy te muestro diez repositorios de código abierto que reemplazan casi toda esa factura. La regla es simple: si el servicio es solo software corriendo en un servidor, ese servidor puede ser el tuyo. Y uno privado cuesta menos de diez dólares al mes. Empecemos por el número diez.
+
+Número diez: Stirling PDF. Casi noventa y ocho mil estrellas. Es el reemplazo de Adobe Acrobat Pro, que cuesta veintidós dólares al mes. Divides, fusionas, comprimes, conviertes y aplicas reconocimiento óptico de caracteres a cualquier documento. Todo en tu propio navegador, sin que un solo archivo salga de tu computadora. Instala con Docker en dos minutos, ofrece más de cincuenta operaciones, y hasta corrige la rotación de páginas escaneadas. Son doscientos sesenta dólares al año que vuelven a tu bolsillo.
+
+Número nueve: Ghost. Casi cincuenta y seis mil estrellas. Substack te cobra el diez por ciento de todo lo que ganes por escribir. Ghost es la plataforma de publicación completa: tu blog, tus newsletters, tus membresías pagas, todo en tu propio dominio y sin comisión. Editor moderno, temas profesionales, y estadísticas sin rastreadores de terceros. Tus suscriptores son tuyos, y tu negocio también.
+
+Número ocho: Firefly tres. Más de veinticinco mil estrellas. Es tu presupuesto personal: el reemplazo de YNAB, que cuesta ciento diez dólares al año. Importas tus extractos bancarios, creas reglas automáticas, y ves exactamente a dónde se va tu dinero. Cuentas, deudas y metas de ahorro en un tablero que solo tú puedes ver. Presupuesto claro, cero suscripción.
+
+Número siete: Audiobookshelf. Más de quince mil estrellas. Audible cobra quince dólares al mes. Audiobookshelf es tu audiolibrería: guardas tus audiolibros y podcasts en tu servidor, y su app móvil sincroniza tu progreso en todos tus dispositivos. Detecta capítulos automáticamente y crea marcadores al instante. Audiolibros tuyos, para siempre. Son ciento setenta y nueve dólares al año que se quedan contigo.
+
+Número seis: Navidrome. Más de veinticinco mil estrellas. Para los audiófilos: tu biblioteca de música en FLAC transmitida desde tu propia nube, sin compresión y sin anuncios. Escanea tu colección en segundos, crea listas de reproducción inteligentes, y funciona con casi cualquier reproductor del mercado. Spotify Familiar cuesta veinte dólares al mes. Doscientos cuarenta dólares al año.
+
+Número cinco: Vaultwarden. Más de setenta y dos mil estrellas. Es un servidor de contraseñas compatible con Bitwarden, escrito en Rust, tan liviano que corre en una Raspberry Pi. Usa las apps oficiales de Bitwarden, con cifrado de extremo a extremo, y respalda todo en un solo archivo que puedes migrar cuando quieras. Un gestor de contraseñas cobra tres dólares al mes... y aquí, ninguna filtración masiva ajena puede afectarte.
+
+Número cuatro: Paperless. Casi cincuenta mil estrellas. Tus facturas, contratos y documentos escaneados con reconocimiento óptico: todo queda buscable, etiquetado y archivado en tu servidor. Sus correspondientes automáticos mandan la factura del teléfono siempre a la misma carpeta. Evernote cobra desde diez dólares al mes por lo mismo. Son ciento veinte dólares al año que te ahorras, y tus documentos no entrenan la nube de nadie.
+
+Número tres: Home Assistant. Más de noventa mil estrellas. El estándar mundial de automatización del hogar. Tres mil integraciones conectan luces, cámaras, sensores y asistentes sin depender de la nube del fabricante. Escenas, rutinas y automatizaciones... y lo importante: funciona sin internet, en tu casa. Los ecosistemas cerrados son gratis, pero tu casa les reporta todo. Aquí el ahorro no es plata: es control.
+
+Número dos: Jellyfin. Sesenta mil estrellas. Tu Netflix privado: tu colección de películas y series transmitiéndose a cualquier pantalla, sin telemetría y sin licencias. Organiza todo con portadas y metadatos automáticamente, y transcodifica usando tu propia tarjeta gráfica. Netflix Estándar subió a veinte dólares al mes. Son doscientos cuarenta dólares al año, y tu biblioteca no desaparece cuando un catálogo cambia de región.
+
+Número uno: Nextcloud. Casi cuarenta mil estrellas. Y es el que reemplaza varias suscripciones a la vez: tus archivos como Dropbox, tu calendario, tus contactos, tu suite de oficina y tus fotos, todo en un solo servidor, con apps móviles oficiales. Comparte con enlaces, edita documentos en colaboración, y sincroniza tu vida en todos tus dispositivos. Dropbox más Microsoft trescientos sesenta y cinco son casi doscientos dólares al año. Nextcloud responde la pregunta importante: ¿dónde viven mis cosas? En tu servidor.
+
+Ahora, la verdad incómoda del auto-hospedaje. Dejas de pagar con dinero, pero pagas con tiempo. Tú configuras, actualizas y respaldas. Tú eres el equipo técnico. Si tu servidor se apaga, tu servicio se apaga. Eso sí: con Docker, levantar casi todo esto es un solo comando.
+
+Menciones honoríficas. Activepieces, más de veinticinco mil estrellas, para automatizar sin pagar por cada tarea. Umami, más de cuarenta mil, analítica web sin cookies invasivas. Y Metabase, más de cincuenta mil, tu inteligencia de negocios corriendo sobre tu propia base de datos.
+
+En dos mil veintisiete ya no tienes que alquilar tu vida digital por partes. La tecnología más avanzada del mundo puede correr en una máquina de diez dólares al mes que tú controlas. Si esta lista te ahorró tu próxima factura, suscríbete: cada semana, más herramientas libres explicadas en pizarrón.

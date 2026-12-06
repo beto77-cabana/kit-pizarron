@@ -1,0 +1,13 @@
+node_modules/
+out/
+.remotion/
+.cache/
+.venv/
+venv/
+*.mp4
+*.mov
+*.wav
+*.flac
+*.zip
+.DS_Store
+Thumbs.db

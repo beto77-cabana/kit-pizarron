@@ -1,0 +1,80 @@
+import { AbsoluteFill, Composition, Sequence } from "remotion";
+import { SceneView, getScene } from "../templates/episodio-repos/SceneView";
+import timeline from "../episodes/ep2/timeline.json";
+import { THUMB } from "./Thumb";
+
+const FR = (id: string) => getScene(id).durationInFrames;
+
+// Episodio completo: cada escena es un Sequence (fronteras de párrafo,
+// relojes locales por escena). El total son 10.400 frames = 346,667 s.
+const EP2_FRAMES = 10400;
+
+const Ep2Main: React.FC = () => {
+  const seqs = timeline.scenes.map((sc: any, i: number) => {
+    const from = Math.round(sc.startSec * 30);
+    const next =
+      i + 1 < timeline.scenes.length
+        ? Math.round(timeline.scenes[i + 1].startSec * 30)
+        : EP2_FRAMES;
+    return { sc, from, dur: next - from };
+  });
+  return (
+    <AbsoluteFill>
+      {seqs.map(({ sc, from, dur }) => (
+        <Sequence key={sc.id} from={from} durationInFrames={dur}>
+          <SceneView sceneId={sc.id} />
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id="PilotHook"
+        component={SceneView}
+        defaultProps={{ sceneId: "hook" }}
+        durationInFrames={FR("hook")}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="PilotTool"
+        component={SceneView}
+        defaultProps={{ sceneId: "tool_stirling" }}
+        durationInFrames={FR("tool_stirling")}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="PilotClosing"
+        component={SceneView}
+        defaultProps={{ sceneId: "closing" }}
+        durationInFrames={FR("closing")}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Ep2Thumb"
+        component={THUMB}
+        durationInFrames={90}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="Ep2"
+        component={Ep2Main}
+        durationInFrames={EP2_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+    </>
+  );
+};

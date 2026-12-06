@@ -1,0 +1,422 @@
+{
+ "fecha_captura": "2026-12-04",
+ "metodo": "navegador headless (agent-browser, Chromium 158) viewport 1920x1080 con deviceScaleFactor=2 (captura 3840x2160) + descarga del asset oficial del README; recortes por coordenadas medidas con rejilla + visión",
+ "verificacion_api": {
+  "url": "https://api.github.com/repos/Stirling-Tools/Stirling-PDF",
+  "fecha": "2026-12-04",
+  "stargazers_count": 98043,
+  "forks_count": 9336,
+  "badge_mostrado": "98.0k ⭐ (actualizado desde 97.9k del piloto v1)"
+ },
+ "repositorios": [
+  {
+   "slug": "stirling-pdf",
+   "herramienta": "Stirling-PDF (TOP 10 del episodio)",
+   "archivos": [
+    {
+     "archivo": "public/assets/repos/stirling-github-full.png",
+     "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+     "tipo": "captura completa del repositorio a deviceScaleFactor=2 (3840x2160)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/stirling-github-header.png",
+     "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+     "tipo": "recorte de cabecera: título Stirling-PDF + badge Public + tabs + barra de rama (main, 934 Branches, 196 Tags) + botón verde Code (2000x520 físicos = 1000x260 lógicos)",
+     "metodo": "recorte de la captura a escala 2",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/stirling-github-stars.png",
+     "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+     "tipo": "recorte del panel About: '98.0k stars', '9.3k forks', '297 watching' (600x260 físicos = 300x130 lógicos)",
+     "metodo": "recorte de la captura a escala 2",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/stirling-product-full.png",
+     "url": "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/main/docs/images/home-light.png",
+     "tipo": "captura del producto (dashboard Stirling-PDF, 3200x1800), referenciada en el README como 'Stirling PDF - Dashboard'",
+     "metodo": "descarga directa desde raw.githubusercontent.com",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/stirling-product-main.png",
+     "url": "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/main/docs/images/home-light.png",
+     "tipo": "recorte del panel principal: logo + botones '+ Add Files' y 'Process a folder' (670x340 físicos)",
+     "metodo": "recorte del asset del README",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/stirling-product-menu.png",
+     "url": "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/main/docs/images/home-light.png",
+     "tipo": "recorte del menú de herramientas (PDF Tools / RECOMMENDED: PDF Text Editor, Merge, Compare, Compress, Convert, OCR, Redact, PDF Multi Tool...) 470x680 físicos, para paneo vertical",
+     "metodo": "recorte del asset del README",
+     "fecha": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "slug": "ghost",
+   "herramienta": "ghost",
+   "badge_estrellas": "56.0k ⭐",
+   "estrellas_verificadas": "56.0k",
+   "metodo_verificacion": "página en vivo del 2026-12-04 (API sin cuota)",
+   "legibilidad": "Dashboard / Total members / 92,718 ≥24px (visión)",
+   "archivos": [
+    {
+     "archivo": "public/assets/repos/ghost-github-full.png",
+     "url": "https://github.com/TryGhost/Ghost",
+     "tipo": "captura completa del repositorio a deviceScaleFactor=2 (3840x2160)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/ghost-github-header.png",
+     "url": "https://github.com/TryGhost/Ghost",
+     "tipo": "recorte de cabecera: título + descripción + barra de rama + botón Code",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/ghost-github-stars.png",
+     "url": "https://github.com/TryGhost/Ghost",
+     "tipo": "bloque de estrellas del About (stars/forks)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/ghost-product-full.png",
+     "url": "(imagen del README oficial)",
+     "tipo": "imagen real del producto del README: dashboard admin (métricas Total members)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/ghost-product-main.png",
+     "url": "(recorte del README oficial)",
+     "tipo": "recorte legible del panel principal: dashboard admin (métricas Total members) — Dashboard / Total members / 92,718 ≥24px (visión)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/ghost-product-main.png (v4 recrop)",
+     "url": "(recorte del activo oficial existente)",
+     "tipo": "V3-13: franja del contador Total members: contador 92,718 como foco",
+     "fecha": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "slug": "firefly",
+   "herramienta": "firefly",
+   "badge_estrellas": "25.4k ⭐",
+   "estrellas_verificadas": "25.4k",
+   "metodo_verificacion": "página en vivo del 2026-12-04 (API sin cuota)",
+   "legibilidad": "—",
+   "archivos": [
+    {
+     "archivo": "public/assets/repos/firefly-github-full.png",
+     "url": "https://github.com/firefly-iii/firefly-iii",
+     "tipo": "captura completa del repositorio a deviceScaleFactor=2 (3840x2160)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/firefly-github-header.png",
+     "url": "https://github.com/firefly-iii/firefly-iii",
+     "tipo": "recorte de cabecera: título + descripción + barra de rama + botón Code",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/firefly-github-stars.png",
+     "url": "https://github.com/firefly-iii/firefly-iii",
+     "tipo": "bloque de estrellas del About (stars/forks)",
+     "fecha": "2026-12-04"
+    }
+   ],
+   "pendiente": "v4: demo Cloudflare-blocked; README/docs sin capturas de UI → tarjeta de repos + diagrama de tiza"
+  },
+  {
+   "slug": "shelf",
+   "herramienta": "shelf",
+   "badge_estrellas": "15.2k ⭐",
+   "estrellas_verificadas": "15.2k",
+   "metodo_verificacion": "página en vivo del 4/12/2026 (About de github.com/advplyr/audiobookshelf; API sin cuota)",
+   "legibilidad": "foco de portadas (shelf-product-focus.png): títulos ~26-30px a display 810px (visión); banda principal reconocible como biblioteca",
+   "archivos": [
+    {
+     "archivo": "public/assets/repos/shelf-github-full.png",
+     "url": "https://github.com/advplyr/audiobookshelf",
+     "tipo": "captura completa del repo real a dsf=2 (el repo advaith1 devolvió 404: causa del P0 C-01)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/shelf-github-header.png",
+     "url": "https://github.com/advplyr/audiobookshelf",
+     "tipo": "cabecera: título + descripción + Code + estrellas",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/shelf-github-stars.png",
+     "url": "https://github.com/advplyr/audiobookshelf",
+     "tipo": "About: 15.2k stars / 75 watching / 1.3k forks",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/shelf-product-full.png",
+     "url": "https://raw.githubusercontent.com/advplyr/audiobookshelf/master/images/DemoLibrary.png",
+     "tipo": "captura REAL del producto del README oficial (Library Screenshot)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/shelf-product-main.png",
+     "url": "(recorte del README oficial)",
+     "tipo": "banda de biblioteca con portadas (main de la tarjeta)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/shelf-product-focus.png",
+     "url": "(recorte del README oficial)",
+     "tipo": "foco de portadas y títulos ≥24px (beat de menú de la tarjeta)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/shelf-product-main.png (v4 hold)",
+     "url": "(recorte del activo oficial existente)",
+     "tipo": "V3-16: PAN_HOLD 0,4 s ya en ProductCard (regla general de paneo): None",
+     "fecha": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "slug": "navidrome",
+   "herramienta": "navidrome",
+   "badge_estrellas": "25.2k ⭐",
+   "estrellas_verificadas": "25.2k",
+   "metodo_verificacion": "página en vivo del 2026-12-04 (API sin cuota)",
+   "legibilidad": "Recently Played / Most Played / Library / Artists ≥24px (visión)",
+   "archivos": [
+    {
+     "archivo": "public/assets/repos/navidrome-github-full.png",
+     "url": "https://github.com/navidrome/navidrome",
+     "tipo": "captura completa del repositorio a deviceScaleFactor=2 (3840x2160)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/navidrome-github-header.png",
+     "url": "https://github.com/navidrome/navidrome",
+     "tipo": "recorte de cabecera: título + descripción + barra de rama + botón Code",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/navidrome-github-stars.png",
+     "url": "https://github.com/navidrome/navidrome",
+     "tipo": "bloque de estrellas del About (stars/forks)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/navidrome-product-full.png",
+     "url": "(imagen del README oficial)",
+     "tipo": "imagen real del producto del README: reproductor web (sidebar Library)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/navidrome-product-main.png",
+     "url": "(recorte del README oficial)",
+     "tipo": "recorte legible del panel principal: reproductor web (sidebar Library) — Recently Played / Most Played / Library / Artists ≥24px (visión)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/navidrome-github-header.png (recortado)",
+     "url": "https://github.com/navidrome/navidrome",
+     "tipo": "C-14: recorte sin la fila de archivos (Code of conduct)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/navidrome-product-main.png (v4 recrop)",
+     "url": "(recorte del activo oficial existente)",
+     "tipo": "V3-14: banda ancha con margen derecho: reproductor con sidebar y fila de álbumes sin cortar",
+     "fecha": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "slug": "vault",
+   "herramienta": "vault",
+   "badge_estrellas": "72.1k ⭐",
+   "estrellas_verificadas": "72.1k",
+   "metodo_verificacion": "página en vivo del 2026-12-04 (API sin cuota)",
+   "legibilidad": "—",
+   "archivos": [
+    {
+     "archivo": "public/assets/repos/vault-github-full.png",
+     "url": "https://github.com/dani-garcia/vaultwarden",
+     "tipo": "captura completa del repositorio a deviceScaleFactor=2 (3840x2160)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/vault-github-header.png",
+     "url": "https://github.com/dani-garcia/vaultwarden",
+     "tipo": "recorte de cabecera: título + descripción + barra de rama + botón Code",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/vault-github-stars.png",
+     "url": "https://github.com/dani-garcia/vaultwarden",
+     "tipo": "bloque de estrellas del About (stars/forks)",
+     "fecha": "2026-12-04"
+    }
+   ],
+   "pendiente": "v4: sin demo; README solo logo+badges; wiki sin capturas → tarjeta de repos + diagrama de tiza"
+  },
+  {
+   "slug": "paperless",
+   "herramienta": "paperless",
+   "badge_estrellas": "48.9k ⭐",
+   "estrellas_verificadas": "48.9k",
+   "metodo_verificacion": "página en vivo del 2026-12-04 (API sin cuota)",
+   "legibilidad": "Documents / Title & content ≥24px (visión)",
+   "archivos": [
+    {
+     "archivo": "public/assets/repos/paperless-github-full.png",
+     "url": "https://github.com/paperless-ngx/paperless-ngx",
+     "tipo": "captura completa del repositorio a deviceScaleFactor=2 (3840x2160)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/paperless-github-header.png",
+     "url": "https://github.com/paperless-ngx/paperless-ngx",
+     "tipo": "recorte de cabecera: título + descripción + barra de rama + botón Code",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/paperless-github-stars.png",
+     "url": "https://github.com/paperless-ngx/paperless-ngx",
+     "tipo": "bloque de estrellas del About (stars/forks)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/paperless-product-full.png",
+     "url": "(imagen del README oficial)",
+     "tipo": "imagen real del producto del README: vista Documents con filtros",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/paperless-product-main.png",
+     "url": "(recorte del README oficial)",
+     "tipo": "recorte legible del panel principal: vista Documents con filtros — Documents / Title & content ≥24px (visión)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/paperless-github-header.png (recortado)",
+     "url": "https://github.com/paperless-ngx/paperless-ngx",
+     "tipo": "C-14: recorte sin la fila de archivos (Code of conduct)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/paperless-product-main.png (v4 nueva)",
+     "url": "raw.githubusercontent.com/paperless-ngx/paperless-ngx/main/docs/assets/screenshots/documents-largecards.png",
+     "tipo": "docs oficiales del propio repositorio: vista Documents con filas de documentos y miniaturas",
+     "fecha": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "slug": "hass",
+   "herramienta": "hass",
+   "badge_estrellas": "92.7k ⭐",
+   "estrellas_verificadas": "92.7k",
+   "metodo_verificacion": "página en vivo del 2026-12-04 (API sin cuota)",
+   "legibilidad": "—",
+   "archivos": [
+    {
+     "archivo": "public/assets/repos/hass-github-full.png",
+     "url": "https://github.com/home-assistant/core",
+     "tipo": "captura completa del repositorio a deviceScaleFactor=2 (3840x2160)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/hass-github-header.png",
+     "url": "https://github.com/home-assistant/core",
+     "tipo": "recorte de cabecera: título + descripción + barra de rama + botón Code",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/hass-github-stars.png",
+     "url": "https://github.com/home-assistant/core",
+     "tipo": "bloque de estrellas del About (stars/forks)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/hass-product-main.png (v4 nueva)",
+     "url": "demo.home-assistant.io",
+     "tipo": "demo oficial sin login, headless 1920×1080 dsf=2, networkidle+3 s (arreglo 7/S4): dashboard con tarjetas de dispositivos (Living room: lámparas, persianas, temperatura 10.2°C con gráfico)",
+     "fecha": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "slug": "jellyfin",
+   "herramienta": "jellyfin",
+   "badge_estrellas": "60.0k ⭐",
+   "estrellas_verificadas": "60.0k",
+   "metodo_verificacion": "página en vivo del 2026-12-04 (API sin cuota)",
+   "legibilidad": "—",
+   "archivos": [
+    {
+     "archivo": "public/assets/repos/jellyfin-github-full.png",
+     "url": "https://github.com/jellyfin/jellyfin",
+     "tipo": "captura completa del repositorio a deviceScaleFactor=2 (3840x2160)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/jellyfin-github-header.png",
+     "url": "https://github.com/jellyfin/jellyfin",
+     "tipo": "recorte de cabecera: título + descripción + barra de rama + botón Code",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/jellyfin-github-stars.png",
+     "url": "https://github.com/jellyfin/jellyfin",
+     "tipo": "bloque de estrellas del About (stars/forks)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/jellyfin-product-main.png (v4 nueva)",
+     "url": "raw.githubusercontent.com/jellyfin/jellyfin-docs/master/images/custom-css-full-header-mod.png",
+     "tipo": "docs oficiales del repositorio jellyfin-docs: home de la biblioteca con tarjetas/portadas (Live TV, Movies) sin el menú lateral",
+     "fecha": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "slug": "nextcloud",
+   "herramienta": "nextcloud",
+   "badge_estrellas": "37.7k ⭐",
+   "estrellas_verificadas": "37.7k",
+   "metodo_verificacion": "página en vivo del 2026-12-04 (API sin cuota)",
+   "legibilidad": "sin imagen de producto: demo.nextcloud.com inaccesible (navegador sin DNS) y el README solo trae la composición de marketing (prohibida por C-08) → ancla de cabecera + diagrama (regla 8)",
+   "archivos": [
+    {
+     "archivo": "public/assets/repos/nextcloud-github-full.png",
+     "url": "https://github.com/nextcloud/server",
+     "tipo": "captura completa del repositorio a deviceScaleFactor=2 (3840x2160)",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/nextcloud-github-header.png",
+     "url": "https://github.com/nextcloud/server",
+     "tipo": "recorte de cabecera: título + descripción + barra de rama + botón Code",
+     "fecha": "2026-12-04"
+    },
+    {
+     "archivo": "public/assets/repos/nextcloud-github-stars.png",
+     "url": "https://github.com/nextcloud/server",
+     "tipo": "bloque de estrellas del About (stars/forks)",
+     "fecha": "2026-12-04"
+    }
+   ],
+   "pendiente": "v4: demo.nextcloud.com inalcanzable (timeout); README sin UI real → tarjeta de repos + diagrama de tiza"
+  }
+ ],
+ "notas": "Capturas tomadas en vivo el día de producción; sin reuso de capturas del video anterior, sin imágenes de IA ni stock. La cifra de estrellas se verificó por API de GitHub (98.043) y el badge se actualizó a 98.0k.",
+ "nota_api": "API de GitHub sin cuota (60/60 usada); cifras verificadas el mismo día leyendo el contador de la propia página capturada en vivo y contrastadas con las cifras del guion verificadas por API el 3/12/2026 (desviación < 0,1k en todos).",
+ "nota_v3": "v3 (4/12/2026): correcciones del informe consolidado. Audiobookshelf: repo real = advplyr/audiobookshelf (advaith1 → 404, P0 C-01); captura de estrellas leída hoy del About en vivo. Nextcloud: imagen de marketing retirada.",
+ "nota_v4": "v4 (4/12/2026): arreglo 7/S4 — producto real para Paperless (docs del repo), HASS (demo oficial) y Jellyfin (docs oficiales). Firefly, Vaultwarden y Nextcloud quedan PENDIENTES: sin demo accesible ni capturas en README/docs oficiales → tarjeta de repo + diagrama (regla 8, sin rellenos). Beats de estrellas: 10/10 con recortes OCR-verificados (stars_crops.json).",
+ "nota_v5": "v5 (defecto C): control de densidad ≥12 % — Ghost re-recortado a la banda de la tabla de miembros (56 %); Stirling SIN tarjeta de producto (11 % la tarjeta, 5,8 % la mejor banda: página blanca) → mini de repo + diagrama; Firefly/Vaultwarden/Nextcloud siguen pendientes (demo inaccesible). Centrado por tinta real (centerInk) en todas las cajas."
+}
