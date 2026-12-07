@@ -154,6 +154,33 @@ triggers se valida con el QA de desfase. `script_words.json` se respalda.
 clampeado; CSS `transition`/`animation` no renderiza igual (cubierto por la
 skill oficial remotion-markup — la regla propia no se duplica).
 
+## L11 — Ningún script del motor con rutas absolutas del sandbox
+
+**Causa raíz.** Todos los scripts del kit traían rutas fijas
+(`/home/z/my-project/remotion-ep/…`, `assets_ep2/…`) del workspace en
+que se construyó el Ep.2. Clonado el repo en otra máquina o carpeta, el
+motor entero falla o escribe en el lugar equivocado (hash, manifest,
+montaje, QA, generador).
+
+**Regla.** Ningún script de `scripts/` puede contener una ruta absoluta
+del sandbox. La raíz del proyecto se resuelve como `KIT_ROOT`:
+1. `KIT_ROOT` del entorno (para apuntar a otro checkout);
+2. por defecto, la carpeta padre del directorio del script
+   (`scripts/../` = raíz del repo, la que tiene `package.json`).
+Todo lo demás (timeline del episodio, manifest, out/, download/, assets,
+WAV) se deriva de esa raíz y admite override del entorno (`EP_ID`,
+`KIT_WORDS`, `KIT_MANIFEST`, `KIT_OUT`, `KIT_NSEG`, `KIT_WAV`,
+`KIT_FINAL`, `KIT_V5`, `KIT_TMP`, `KIT_TIMELINE_OUT`). Los scripts de
+shell hacen lo propio con
+`KIT_ROOT="${KIT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"`.
+`/tmp` solo se usa para trozos temporales reciclables (neveras de ffmpeg
+y logs), nunca como fuente de datos.
+
+**Control.** `grep -rn "/home/z\|/Users/" scripts/` no devuelve nada;
+`bash -n` y `python3 -m py_compile` de todos los scripts pasan; el QA
+del nuevo formato (`scripts/qa_repo_bajo_la_lupa.py`) verifica en cada
+corrida que ninguna ruta del árbol apunte fuera de la raíz del kit.
+
 ## Tabla rápida: fallo → control
 
 | fallo | control |

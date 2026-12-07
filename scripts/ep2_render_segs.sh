@@ -18,18 +18,20 @@ shift 2 || true
 REUSE=" "
 if [ "${1:-}" = "--reuse" ]; then REUSE=" $2 "; fi
 
-cd /home/z/my-project/remotion-ep
+# L11: la raíz del repo se deriva del propio script; KIT_ROOT override opcional.
+KIT_ROOT="${KIT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+cd "$KIT_ROOT"
 mkdir -p out /tmp/vid
 
 RUN_START=$(date +%s)
-SRC_HASH=$(python3 /home/z/my-project/scripts/ep2_hash_src.py tree)
-TL_HASH=$(python3 /home/z/my-project/scripts/ep2_hash_src.py timeline)
-ASSETS_HASH=$(python3 /home/z/my-project/scripts/ep2_hash_src.py assets)
+SRC_HASH=$(python3 "$KIT_ROOT/scripts/ep2_hash_src.py" tree)
+TL_HASH=$(python3 "$KIT_ROOT/scripts/ep2_hash_src.py" timeline)
+ASSETS_HASH=$(python3 "$KIT_ROOT/scripts/ep2_hash_src.py" assets)
 rm -rf node_modules/.cache
 
-python3 - <<'EOF' > /tmp/seg_ranges.txt
-import json
-tl = json.load(open('src/data/timeline.json'))
+python3 - "$KIT_ROOT" <<'EOF' > /tmp/seg_ranges.txt
+import json, os, sys
+tl = json.load(open(os.path.join(sys.argv[1], 'episodes', 'ep2', 'timeline.json')))
 sc = tl['scenes']
 for i, s in enumerate(sc):
     a = round(s['startSec'] * 30)
@@ -75,7 +77,7 @@ while read -r N A B ID; do
     exit 1
   fi
   T1=$(date +%s)
-  python3 /home/z/my-project/scripts/ep2_manifest.py add \
+  python3 "$KIT_ROOT/scripts/ep2_manifest.py" add \
     "$N" "$ID" "$A" "$B" "$DUR" "$(stat -c%s "$SEG")" "$T0" "$T1" \
     "$SRC_HASH" "$TL_HASH" "$ASSETS_HASH"
   echo "seg_$N ($ID, frames $A-$B): OK ${DUR}s en $((T1 - T0))s de render"

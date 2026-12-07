@@ -31,7 +31,9 @@ STAGGER = 0.75      # Diagram: t + i*0.75
 SPRAY = 10          # alcance del spray de roughjs (segunda pasada)
 TOTAL = 346.67
 
-TL = json.load(open("/home/z/my-project/remotion-ep/src/data/timeline.json"))
+KIT_ROOT = os.environ.get(
+    "KIT_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TL = json.load(open(os.path.join(KIT_ROOT, "episodes", "ep2", "timeline.json")))
 SCENES = TL["scenes"]
 ENDS = {s["id"]: (SCENES[i + 1]["startSec"] if i + 1 < len(SCENES) else TOTAL)
         for i, s in enumerate(SCENES)}

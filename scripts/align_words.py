@@ -25,7 +25,9 @@ import sys
 import time
 
 WAV, OUT = sys.argv[1], sys.argv[2]
-TMP = "/tmp/vid/align_chunks"
+# L11: trozos temporales bajo /tmp (se recicla entre sesiones), ruta
+# parametrizable con KIT_TMP para correr desde cualquier raíz.
+TMP = os.environ.get("KIT_TMP", "/tmp/vid/align_chunks")
 SEC = 25.0          # ventana de troceo (el ASR admite 0-30 s)
 OVER = 1.0          # solape para no cortar palabras
 

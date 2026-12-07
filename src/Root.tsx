@@ -2,6 +2,12 @@ import { AbsoluteFill, Composition, Sequence } from "remotion";
 import { SceneView, getScene } from "../templates/episodio-repos/SceneView";
 import timeline from "../episodes/ep2/timeline.json";
 import { THUMB } from "./Thumb";
+// Formato nuevo "repo-bajo-la-lupa" (Ep.2 congelado: esto NO lo toca).
+import {
+  SceneView as RepoLupaSceneView,
+  getScene as getRepoLupaScene,
+} from "../templates/repo-bajo-la-lupa/SceneView";
+import repoLupaTimeline from "../templates/repo-bajo-la-lupa/timeline_example.json";
 
 const FR = (id: string) => getScene(id).durationInFrames;
 
@@ -71,6 +77,43 @@ export const RemotionRoot: React.FC = () => {
         id="Ep2"
         component={Ep2Main}
         durationInFrames={EP2_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      {/* ---- Formato repo-bajo-la-lupa: composiciones del ejemplo ---- */}
+      <Composition
+        id="RepoLupaQueEs"
+        component={RepoLupaSceneView}
+        defaultProps={{ sceneId: "quees" }}
+        durationInFrames={getRepoLupaScene("quees").durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="RepoLupaCreciendo"
+        component={RepoLupaSceneView}
+        defaultProps={{ sceneId: "creciendo" }}
+        durationInFrames={getRepoLupaScene("creciendo").durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="RepoLupaPrueba1"
+        component={RepoLupaSceneView}
+        defaultProps={{ sceneId: "prueba1" }}
+        durationInFrames={getRepoLupaScene("prueba1").durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="RepoLupaVeredicto"
+        component={RepoLupaSceneView}
+        defaultProps={{ sceneId: "veredicto" }}
+        durationInFrames={getRepoLupaScene("veredicto").durationInFrames}
         fps={30}
         width={1920}
         height={1080}

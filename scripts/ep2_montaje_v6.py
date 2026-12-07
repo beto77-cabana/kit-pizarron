@@ -9,14 +9,19 @@ import os
 import subprocess
 import sys
 
-R = "/home/z/my-project/remotion-ep"
-OUT = f"{R}/out"
-DL = "/home/z/my-project/download"
-TL = json.load(open(f"{R}/src/data/timeline.json"))
-WAV = "/home/z/my-project/assets_ep2/mezcla_final.wav"
+# L11: rutas relativas a KIT_ROOT (raíz del repo), nunca absolutas del sandbox.
+KIT_ROOT = os.environ.get(
+    "KIT_ROOT",
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+)
+R = KIT_ROOT
+OUT = os.path.join(R, "out")
+DL = os.path.join(R, "download")
+TL = json.load(open(os.path.join(R, "episodes", "ep2", "timeline.json")))
+WAV = os.environ.get("KIT_WAV", os.path.join(R, "episodes", "ep2", "mezcla_final.wav"))
 
 # 1) procedencia: el manifest debe dar OK para los 15 segmentos
-chk = subprocess.run(["python3", "/home/z/my-project/scripts/ep2_manifest.py", "check"])
+chk = subprocess.run(["python3", os.path.join(R, "scripts", "ep2_manifest.py"), "check"])
 if chk.returncode != 0:
     sys.exit("MONTAJE ABORTADO: manifest rechazó los segmentos")
 

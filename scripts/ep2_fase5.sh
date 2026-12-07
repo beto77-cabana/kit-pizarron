@@ -2,8 +2,10 @@
 # FASE 5: montaje + medición completa + QA en tandas sobre ep2_remotion_v6.
 # No muere en un fallo de QA: guarda TODO y reporta al final.
 set -uo pipefail
-cd /home/z/my-project
-mkdir -p /tmp/vid
+# L11: raíz del repo derivada del script; KIT_ROOT override opcional.
+KIT_ROOT="${KIT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+cd "$KIT_ROOT"
+mkdir -p /tmp/vid download
 
 echo "===== MONTAJE ====="
 python3 scripts/ep2_montaje_v6.py 2>&1 | tee /tmp/vid/montaje.txt

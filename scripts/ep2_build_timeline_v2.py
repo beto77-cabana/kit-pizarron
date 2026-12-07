@@ -20,7 +20,13 @@ Reglas del sistema (docs/guia_estilo_pizarron.md):
 import json
 import math as _math, re, sys
 
-WORDS = json.load(open('/home/z/my-project/assets_ep2/script_words.json'))
+import os as _os
+# L11: rutas relativas a KIT_ROOT (raíz del repo), nunca absolutas del sandbox.
+KIT_ROOT = _os.environ.get(
+    'KIT_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+_WORDS_PATH = _os.environ.get(
+    'KIT_WORDS', _os.path.join(KIT_ROOT, 'episodes', 'ep2', 'script_words.json'))
+WORDS = json.load(open(_WORDS_PATH))
 
 from PIL import ImageFont
 
@@ -42,7 +48,7 @@ def ink_metrics_full(text, size):
 CPS_L = 18      # CPS_LISTA
 # v4 (arreglo 1): qué slugs tienen recorte de stars verificado por OCR
 import os as _os
-_STARS_JSON = '/home/z/my-project/remotion-ep/public/assets/repos/stars_crops.json'
+_STARS_JSON = _os.path.join(KIT_ROOT, 'public', 'assets', 'repos', 'stars_crops.json')
 STARS_CROPS = json.load(open(_STARS_JSON)) if _os.path.exists(_STARS_JSON) else {}
 RULES_LOG = []  # registro de los movimientos automáticos (informe v4)
 LEAD = 1.0
@@ -1396,8 +1402,9 @@ def audit(tl):
 if __name__ == '__main__':
     tl = build()
     fallos = audit(tl)
-    for p in ['/home/z/my-project/remotion-ep/src/data/timeline.json',
-              '/home/z/my-project/download/timeline_ep2_v5.json']:
+    outs = _os.environ.get('KIT_TIMELINE_OUT',
+                           _os.path.join(KIT_ROOT, 'episodes', 'ep2', 'timeline.json'))
+    for p in [outs, _os.path.join(KIT_ROOT, 'download', 'timeline_ep2_v5.json')]:
         with open(p, 'w') as f:
             json.dump(tl, f, ensure_ascii=False, indent=1)
     for sc in tl['scenes']:

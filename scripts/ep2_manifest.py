@@ -8,9 +8,18 @@ import os
 import subprocess
 import sys
 
-M = "/home/z/my-project/download/render_manifest.json"
-HS = "/home/z/my-project/scripts/ep2_hash_src.py"
-OUT = "/home/z/my-project/remotion-ep/out"
+# L11 (rutas relativas a la raíz del repo): KIT_ROOT del entorno o, por
+# defecto, la carpeta padre del directorio de este script (scripts/ vive en
+# la raíz del repo). El manifest y los segmentos van a download/ y out/ del
+# kit salvo override del entorno.
+KIT_ROOT = os.environ.get(
+    "KIT_ROOT",
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+)
+M = os.environ.get("KIT_MANIFEST", os.path.join(KIT_ROOT, "download", "render_manifest.json"))
+HS = os.path.join(KIT_ROOT, "scripts", "ep2_hash_src.py")
+OUT = os.environ.get("KIT_OUT", os.path.join(KIT_ROOT, "out"))
+N_SEG = int(os.environ.get("KIT_NSEG", "15"))
 
 
 def load():
@@ -52,7 +61,7 @@ elif sys.argv[1] == "check":
     cur, ctl, ca = _hash("tree"), _hash("timeline"), _hash("assets")
     d = load()
     bad = []
-    for i in range(1, 16):
+    for i in range(1, N_SEG + 1):
         k = f"seg_{i:02d}"
         e = d["scenes"].get(k)
         if not e:
@@ -71,4 +80,4 @@ elif sys.argv[1] == "check":
         for b in bad:
             print(" -", b)
         sys.exit(1)
-    print("manifest OK: 15/15 segmentos renderizados con el src, el timeline y los assets actuales")
+    print(f"manifest OK: {N_SEG}/{N_SEG} segmentos renderizados con el src, el timeline y los assets actuales")

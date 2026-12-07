@@ -8,9 +8,17 @@ un cue por escena + último frame del cierre con micro-loop activo.
 import json, os, subprocess, io, sys
 from PIL import Image  # v6: Image también en _dens/frame
 
-DL = '/home/z/my-project/download'
-OUT = '/home/z/my-project/remotion-ep/out'
-TL = json.load(open('/home/z/my-project/remotion-ep/src/data/timeline.json'))
+# L11: rutas relativas a KIT_ROOT (raíz del repo), nunca absolutas del sandbox.
+KIT_ROOT = os.environ.get(
+    "KIT_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+)
+DL = os.path.join(KIT_ROOT, "download")
+OUT = os.path.join(KIT_ROOT, "out")
+TL = json.load(open(os.path.join(KIT_ROOT, "episodes", "ep2", "timeline.json")))
+MEDIR = os.path.join(KIT_ROOT, "scripts", "ep2_medir_cajas.py")
+MP4_FINAL = os.environ.get("KIT_FINAL", os.path.join(DL, "ep2_remotion_v6.mp4"))
+V5 = os.environ.get("KIT_V5", os.path.join(DL, "ep2_remotion_v5.mp4"))
+PUB = os.path.join(KIT_ROOT, "public")
 FPS = 30
 STROKE_SEC = 0.55
 EXIT_SEC = 0.3
@@ -78,7 +86,7 @@ for n in range(A, B + 1):
     # Toda caja con texto de esta escena (diagramas, bandas, viñetas,
     # cajas con título arriba, terminal, servidor): mide huecos trazo/tinta
     # con separación por carrera continua. Falla la build si algo no cumple.
-    r = subprocess.run(['python3', '/home/z/my-project/scripts/ep2_medir_cajas.py', f,
+    r = subprocess.run(['python3', MEDIR, f,
                         '--offset', str(sc['startSec']), '--escena', N],
                        capture_output=True, text=True)
     bad = [ln for ln in (r.stdout + r.stderr).splitlines()
@@ -354,7 +362,7 @@ for n in range(A, B + 1):
     for el in sc['elements']:
         for k in ('asset', 'mainAsset', 'menuAsset'):
             if k in el and el[k]:
-                p = f"/home/z/my-project/remotion-ep/public/{el[k]}"
+                p = os.path.join(PUB, el[k])
                 if not (os.path.exists(p) and os.path.getsize(p) > 0):
                     check(f"{n:02d} activo {el[k]}", False)
     check(f"{n:02d} {N}: activos presentes", True)
@@ -377,7 +385,7 @@ if B == 15:
         # pulso de la tarjeta rompen el OCR y salía vacío (bug v6): el
         # número ES visible antes; medir el episodio ACTUAL, no el anterior.
         t_beat = sc['startSec'] + st['tLocal'] + 0.4 + 0.5
-        im = frame('/home/z/my-project/download/ep2_remotion_v6.mp4', t_beat)
+        im = frame(MP4_FINAL, t_beat)
         # elipse: tercio superior del contenido contenido de la tarjeta
         PAD, w, h = 10, st['width'], st['height']
         iw, ih = w - 2 * PAD, h - 2 * PAD
@@ -408,7 +416,7 @@ if B == 15:
         dif = sum(1 for r, g, b in px
                   if abs(r//16-dom[0])+abs(g//16-dom[1])+abs(b//16-dom[2]) > 2)
         return 100 * dif / len(px)
-    _R = '/home/z/my-project/remotion-ep/public/assets/repos/'
+    _R = os.path.join(PUB, 'assets/repos/')
     for sc_ in TL['scenes']:
         for el_ in sc_['elements']:
             if el_['type'] == 'productcard' and el_.get('mainAsset'):
@@ -421,21 +429,21 @@ if B == 15:
 # ---------- frames específicos §33 (lote 15) ----------
 if B == 15:
     # C-02: frame 346,0 sin caja vacía (la zona de la caja 2027 queda vacía)
-    im = frame('/home/z/my-project/download/ep2_remotion_v5.mp4', 346.0)
+    im = frame(V5, 346.0)
     px = im.load()
     ink = sum(1 for y in range(230, 380, 3) for x in range(320, 1600, 3)
               if px[x, y][1] > 120 and px[x, y][2] < 150)
     check('C-02: frame 346,0 sin caja 2027 vacía (tinta verde zona ≈ 0)',
           ink < 120, f'ink={ink}')
     # C-01: frame 120,0 con producto de shelf visible y legible
-    im = frame('/home/z/my-project/download/ep2_remotion_v5.mp4', 120.0)
+    im = frame(V5, 120.0)
     px = im.load()
     ink = sum(1 for y in range(215, 690, 6) for x in range(990, 1800, 4)
               if px[x, y][0] < 240 and (px[x, y][0] > 100 or px[x, y][2] > 100))
     check('C-01: frame 120,0 producto de biblioteca presente (col. derecha)',
           ink > 4000, f'ink={ink}')
     # S-1/C-03: frame 1,15 con el título tecleándose (tinta en zona de título)
-    im = frame('/home/z/my-project/download/ep2_remotion_v5.mp4', 1.15)
+    im = frame(V5, 1.15)
     px = im.load()
     ink = sum(1 for y in range(96, 190, 2) for x in range(96, 1824, 3)
               if px[x, y][0] > 150)
@@ -444,7 +452,7 @@ if B == 15:
     # escena 07: el producto NO visible tras exit+0,5 (exit real del timeline)
     p7_exit = next(e for e in TL['scenes'][5]['elements']
                    if e['id'] == 'tl_product')['exitSec']
-    im = frame('/home/z/my-project/download/ep2_remotion_v5.mp4', p7_exit + 0.5)
+    im = frame(V5, p7_exit + 0.5)
     px = im.load()
     ink = sum(1 for y in range(215, 690, 6) for x in range(990, 1800, 4)
               if px[x, y][0] < 240 and (px[x, y][0] > 100 or px[x, y][2] > 100))
