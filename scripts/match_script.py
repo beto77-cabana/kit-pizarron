@@ -21,15 +21,15 @@ def tokens(txt):
     return re.findall(r"[\wÁÉÍÓÚÜÑáéíóúüñ$%]+", txt.lower())
 
 
-asr = json.load(open(sys.argv[1]))
+asr = json.load(open(sys.argv[1], encoding="utf-8"))
 ref_path = sys.argv[2]
 if ref_path.endswith(".json"):
-    ref_words = json.load(open(ref_path))
+    ref_words = json.load(open(ref_path, encoding="utf-8"))
     ref = [tokens(w["word"])[0] if tokens(w["word"]) else w["word"].lower()
            for w in ref_words]
     ref_times = [w.get("start") for w in ref_words]
 else:
-    ref = tokens(open(ref_path).read())
+    ref = tokens(open(ref_path, encoding="utf-8").read())
     ref_times = None
 
 asr_words = asr.get("words") or [{"word": t} for t in tokens(" ".join(

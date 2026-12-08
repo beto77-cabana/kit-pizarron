@@ -53,7 +53,7 @@ for name in sorted(os.listdir(TMP)):
     time.sleep(2)  # pausa: el servicio limita ráfagas de llamadas
     text = ""
     try:
-        d = json.load(open(f"{TMP}/{name}.json"))
+        d = json.load(open(f"{TMP}/{name}.json", encoding="utf-8"))
         text = d.get("text", "") if isinstance(d, dict) else str(d)
     except Exception:
         print(f"  aviso: trozo {i} sin JSON ({r.returncode})", file=sys.stderr)
@@ -77,5 +77,5 @@ for c in chunks:
         t += d
 
 json.dump({"durationSec": round(dur, 2), "chunks": chunks, "words": words},
-          open(OUT, "w"), ensure_ascii=False, indent=1)
+          open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"\n{len(chunks)} trozos · {len(words)} palabras ASR → {OUT}")

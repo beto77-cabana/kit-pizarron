@@ -14,7 +14,7 @@ KIT_ROOT = os.environ.get(
 )
 DL = os.path.join(KIT_ROOT, "download")
 OUT = os.path.join(KIT_ROOT, "out")
-TL = json.load(open(os.path.join(KIT_ROOT, "episodes", "ep2", "timeline.json")))
+TL = json.load(open(os.path.join(KIT_ROOT, "episodes", "ep2", "timeline.json"), encoding="utf-8"))
 MEDIR = os.path.join(KIT_ROOT, "scripts", "ep2_medir_cajas.py")
 MP4_FINAL = os.environ.get("KIT_FINAL", os.path.join(DL, "ep2_remotion_v6.mp4"))
 V5 = os.environ.get("KIT_V5", os.path.join(DL, "ep2_remotion_v5.mp4"))
@@ -478,7 +478,8 @@ if B == 15:
     check(f"cierre: quietud máx en últimos 3 s = {mx/30:.2f}s (≤0,5)", mx <= 15)
 
 json.dump({'ok': ok, 'fail': fail},
-          open(f'{OUT}/qa_ep2_v6_{A:02d}_{B:02d}.json', 'w'), ensure_ascii=False, indent=1)
+          open(f'{OUT}/qa_ep2_v6_{A:02d}_{B:02d}.json', 'w', encoding='utf-8'),
+          ensure_ascii=False, indent=1)
 print(f"\n===== QA Ep2 escenas {A}-{B}: {len(ok)} OK, {len(fail)} FALLOS =====")
 for x in fail:
     print('FALLO:', x)

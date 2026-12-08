@@ -630,7 +630,7 @@ def run(data, words, dst):
     fallos = audit(tl)
     tl = strip_nulls(tl)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    with open(dst, "w") as f:
+    with open(dst, "w", encoding="utf-8") as f:
         json.dump(tl, f, ensure_ascii=False, indent=1)
     for sc in tl["scenes"]:
         print(f"{sc['id']:<14} {sc['startSec']:7.2f}-{sc['endSec']:7.2f}s "
@@ -652,8 +652,8 @@ if __name__ == "__main__":
     src, dst = sys.argv[1], sys.argv[2]
     words = None
     if len(sys.argv) > 3 and sys.argv[3] == "--words":
-        words = json.load(open(sys.argv[4]))
-    data = json.load(open(src))
+        words = json.load(open(sys.argv[4], encoding="utf-8"))
+    data = json.load(open(src, encoding="utf-8"))
     if data.get("format") != "herramientas-en-accion":
         sys.exit(f"formato inesperado: {data.get('format')}")
     sys.exit(run(data, words, dst))

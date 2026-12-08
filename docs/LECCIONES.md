@@ -181,6 +181,30 @@ y logs), nunca como fuente de datos.
 del nuevo formato (`scripts/qa_repo_bajo_la_lupa.py`) verifica en cada
 corrida que ninguna ruta del árbol apunte fuera de la raíz del kit.
 
+## L12 — Todo texto en UTF-8 explícito (multiplataforma Windows/WSL/Linux)
+
+**Causa raíz.** Los scripts de Python abrían JSON, TXT y salidas en modo texto
+sin `encoding=`: en Linux/WSL el default suele ser UTF-8, pero en Windows es
+Windows-1252 (o depende de `locale`), de modo que el mismo script leía «qué
+hace» como basura o reventaba con `UnicodeDecodeError` al volver a leer un
+archivo que él mismo había escrito con `ensure_ascii=False`.
+
+**Regla.** Toda lectura o escritura de archivo de TEXTO en `scripts/*.py`
+(`open()`, `Path.read_text()`, `Path.write_text()`) declara explícitamente
+`encoding="utf-8"`. Los modos BINARIOS (`rb`, `wb`, `ab`, …) quedan exentos:
+no codifican texto y añadir `encoding` sería un error de tipo. La razón de la
+regla es eliminar la dependencia de la codificación por defecto del sistema
+(diferencias Windows-1252 vs UTF-8 entre Windows, WSL y Linux); se aplica
+también a JSON con `ensure_ascii=False` y a TXT con acentes (guiones,
+capítulos, informes).
+
+**Control.** La verificación DISTINGUE texto de binario (nada de regex ciego):
+`grep -n "open(" scripts/*.py | grep -v "Image.open" | grep -v encoding`
+solo puede devolver modos `rb`/`wb`/`ab`; `python3 -m py_compile scripts/*.py`
+exit 0; y los QA de ambos formatos nuevos corren con 0 fallos después del
+cambio (qa_repo_bajo_la_lupa.py: 54 controles; qa_herramientas_en_accion.py:
+82 controles).
+
 ## Tabla rápida: fallo → control
 
 | fallo | control |
@@ -192,3 +216,4 @@ corrida que ninguna ruta del árbol apunte fuera de la raíz del kit.
 | beat sin cifra | OCR lote 15; sin cifra no hay elipse |
 | assets perdidos | zip por fase + verificación de hash |
 | desfase palabra/audio | QA de cues por escena (<100 ms) |
+| texto leído como Windows-1252 en Windows/WSL | escaneo L12 + py_compile |

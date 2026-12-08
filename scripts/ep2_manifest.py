@@ -24,13 +24,13 @@ N_SEG = int(os.environ.get("KIT_NSEG", "15"))
 
 def load():
     if os.path.exists(M):
-        with open(M) as f:
+        with open(M, encoding="utf-8") as f:
             return json.load(f)
     return {"scenes": {}}
 
 
 def save(d):
-    with open(M, "w") as f:
+    with open(M, "w", encoding="utf-8") as f:
         json.dump(d, f, indent=2, ensure_ascii=False)
 
 

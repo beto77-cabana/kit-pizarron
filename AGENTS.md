@@ -3,6 +3,14 @@
 Motor para los episodios de Pizarrón (canal: repos libres explicados en un
 pizarrón de tiza). Episodio de referencia aprobado: **ep2** (congelado).
 
+## Formatos
+
+| formato | qué es | plantilla | prompt maestro | QA principal |
+|---|---|---|---|---|
+| episodio-repos | formato anterior de listas de repos; Ep. 2 congelado | `templates/episodio-repos/` | `docs/PROMPT_MAESTRO_EPISODIO.md` | `python3 scripts/ep2_qa_ep2.py A B` (+ `ep2_medir_cajas.py`) |
+| repo-bajo-la-lupa | un repositorio investigado en profundidad | `templates/repo-bajo-la-lupa/` | `docs/PROMPT_MAESTRO_REPO_BAJO_LA_LUPA.md` | `python3 scripts/qa_repo_bajo_la_lupa.py <ep> <tl>` |
+| herramientas-en-accion | tres herramientas con instalación, prueba y veredicto | `templates/herramientas-en-accion/` | `docs/PROMPT_MAESTRO_HERRAMIENTAS_EN_ACCION.md` | `python3 scripts/qa_herramientas_en_accion.py <ep> <tl>` |
+
 ## Qué es y dónde está cada cosa
 
 - `brands/pizarron/` — la marca: paleta (`theme.ts`), tipografía (`type.ts`),
@@ -46,6 +54,9 @@ pizarrón de tiza). Episodio de referencia aprobado: **ep2** (congelado).
 9. **Nada de CSS transition/animation** — useCurrentFrame + interpolate
    clampeado (también cubierto por la skill oficial remotion-markup).
 10. **Un fix sin su doc no está terminado** (CONTRIBUTING.md).
+11. **UTF-8 explícito en todo texto** — toda lectura/escritura de texto en
+   `scripts/*.py` declara `encoding="utf-8"`; los modos binarios (`rb`/`wb`)
+   quedan exentos. Razón y control: LECCIONES L12.
 
 ## Orden de fases de un episodio
 

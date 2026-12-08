@@ -17,7 +17,7 @@ KIT_ROOT = os.environ.get(
 R = KIT_ROOT
 OUT = os.path.join(R, "out")
 DL = os.path.join(R, "download")
-TL = json.load(open(os.path.join(R, "episodes", "ep2", "timeline.json")))
+TL = json.load(open(os.path.join(R, "episodes", "ep2", "timeline.json"), encoding="utf-8"))
 WAV = os.environ.get("KIT_WAV", os.path.join(R, "episodes", "ep2", "mezcla_final.wav"))
 
 # 1) procedencia: el manifest debe dar OK para los 15 segmentos
@@ -56,7 +56,7 @@ for i, sc in enumerate(TL["scenes"]):
     end = int(round((TL["scenes"][i + 1]["startSec"] if i + 1 < len(TL["scenes"]) else 346.67) * 1000))
     lines += ["[CHAPTER]", "TIMEBASE=1/1000", f"START={start}", f"END={end}",
               f"title={mmss(sc['startSec'])} {NAMES[sc['id']]}"]
-open(f"{OUT}/ep2_chapters.txt", "w").write("\n".join(lines) + "\n")
+open(f"{OUT}/ep2_chapters.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 # 3) concat por filter_complex (los 15 segmentos, re-encode transparente)
 N = 15

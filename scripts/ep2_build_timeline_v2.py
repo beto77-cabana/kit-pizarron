@@ -26,7 +26,7 @@ KIT_ROOT = _os.environ.get(
     'KIT_ROOT', _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 _WORDS_PATH = _os.environ.get(
     'KIT_WORDS', _os.path.join(KIT_ROOT, 'episodes', 'ep2', 'script_words.json'))
-WORDS = json.load(open(_WORDS_PATH))
+WORDS = json.load(open(_WORDS_PATH, encoding='utf-8'))
 
 from PIL import ImageFont
 
@@ -49,7 +49,7 @@ CPS_L = 18      # CPS_LISTA
 # v4 (arreglo 1): qué slugs tienen recorte de stars verificado por OCR
 import os as _os
 _STARS_JSON = _os.path.join(KIT_ROOT, 'public', 'assets', 'repos', 'stars_crops.json')
-STARS_CROPS = json.load(open(_STARS_JSON)) if _os.path.exists(_STARS_JSON) else {}
+STARS_CROPS = json.load(open(_STARS_JSON, encoding='utf-8')) if _os.path.exists(_STARS_JSON) else {}
 RULES_LOG = []  # registro de los movimientos automáticos (informe v4)
 LEAD = 1.0
 MARGIN = 0.2
@@ -1405,7 +1405,7 @@ if __name__ == '__main__':
     outs = _os.environ.get('KIT_TIMELINE_OUT',
                            _os.path.join(KIT_ROOT, 'episodes', 'ep2', 'timeline.json'))
     for p in [outs, _os.path.join(KIT_ROOT, 'download', 'timeline_ep2_v5.json')]:
-        with open(p, 'w') as f:
+        with open(p, 'w', encoding='utf-8') as f:
             json.dump(tl, f, ensure_ascii=False, indent=1)
     for sc in tl['scenes']:
         print(f"\n=== {sc['id'].upper()} video {sc['startSec']}-{sc['endSec']} "

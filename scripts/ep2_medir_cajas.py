@@ -33,7 +33,7 @@ TOTAL = 346.67
 
 KIT_ROOT = os.environ.get(
     "KIT_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TL = json.load(open(os.path.join(KIT_ROOT, "episodes", "ep2", "timeline.json")))
+TL = json.load(open(os.path.join(KIT_ROOT, "episodes", "ep2", "timeline.json"), encoding="utf-8"))
 SCENES = TL["scenes"]
 ENDS = {s["id"]: (SCENES[i + 1]["startSec"] if i + 1 < len(SCENES) else TOTAL)
         for i, s in enumerate(SCENES)}

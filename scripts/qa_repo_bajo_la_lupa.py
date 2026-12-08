@@ -57,8 +57,8 @@ def main():
     if len(sys.argv) < 3:
         sys.exit("uso: qa_repo_bajo_la_lupa.py <episode.json> <timeline.json>")
     ep_path, tl_path = sys.argv[1], sys.argv[2]
-    data = json.load(open(ep_path))
-    tl = json.load(open(tl_path))
+    data = json.load(open(ep_path, encoding="utf-8"))
+    tl = json.load(open(tl_path, encoding="utf-8"))
 
     # ---- 1. formato ----
     check("formato del episodio", data.get("format") == "repo-bajo-la-lupa",
@@ -179,14 +179,14 @@ def main():
           "; ".join(abs_paths[:3]))
 
     # episodio: sin rutas absolutas
-    raw = open(ep_path).read()
+    raw = open(ep_path, encoding="utf-8").read()
     check("sin rutas absolutas del sandbox en el episode.json",
           "/home/" not in raw and "/Users/" not in raw)
 
     # ---- 10. manifest de render (si existe para este episodio) ----
     man_path = os.path.join(KIT_ROOT, "download", "render_manifest_repo_bajo_la_lupa.json")
     if os.path.exists(man_path):
-        man = json.load(open(man_path))
+        man = json.load(open(man_path, encoding="utf-8"))
         need = {"srcHash", "templatesHash", "brandsHash", "publicHash", "episodeHash"}
         have = set(man.keys())
         check("manifest incluye hash de src/templates/brands/public/episodio",
