@@ -1,0 +1,265 @@
+{
+  "format": "herramientas-en-accion",
+  "version": 1,
+  "episodeTitle": "3 herramientas que SÍ hacen lo que prometen (probadas en vivo)",
+  "centralPromise": "3 herramientas instaladas y probadas en vivo, con veredicto honesto",
+  "targetAudience": "creadores y no-programadores que siguen una instalación simple paso a paso",
+  "contextLines": [
+    "cada semana sale una herramienta nueva que promete ahorrarte horas de trabajo",
+    "los videos de 'top 10' leen el README y no prueban nada",
+    "acá las 3 se instalan, se prueban y fallan delante tuyo"
+  ],
+  "tools": [
+    {
+      "name": "RipCut",
+      "repoUrl": "https://github.com/marisol-dev/ripcut",
+      "docsUrl": "https://ripcut.dev/docs",
+      "stars": 8940,
+      "starsMeasuredAt": "2026-12-05",
+      "starsOcrVerified": false,
+      "license": "MIT",
+      "language": "Rust",
+      "oneLiner": "Cortá y recortá videos desde la terminal buscando frases de la transcripción",
+      "whatPeopleDo": [
+        "clippear entrevistas buscando la frase exacta",
+        "sacar cortes verticales de streams largos",
+        "archivar solo los momentos de reuniones grabadas",
+        "preparar material de edición sin abrir Premiere"
+      ],
+      "requirements": "ffmpeg instalado (Rust 1.75+ solo si compilás)",
+      "installSteps": [
+        {
+          "label": "bajá el binario de la última release",
+          "command": "curl -LO github.com/marisol-dev/ripcut/releases/1.2.0",
+          "outcome": "check"
+        },
+        {
+          "label": "descomprimí y mové a tu PATH",
+          "command": "tar xzf ripcut-1.2.0.tar.gz && mv ripcut /usr/local/bin",
+          "outcome": "check"
+        },
+        {
+          "label": "verificá la versión",
+          "command": "ripcut --version",
+          "outcome": "check"
+        }
+      ],
+      "realTest": {
+        "input": "entrevista.mp4 de 42 minutos",
+        "command": "ripcut corte entrevista.mp4 --frase 'el truco está'",
+        "output": "clip_003.mp4 · 0:38 · exportado en 3,8 s"
+      },
+      "expectedResult": "un clip de ~30 s con la frase buscada, sin recodificar",
+      "observedResult": "clip de 38 s exacto, 3,8 s de export, audio en sync",
+      "limitations": [
+        {
+          "what": "Solo mp4 y mkv: nada de .mov ni .avi",
+          "impact": "el material de cámara vieja queda fuera",
+          "severity": "media"
+        },
+        {
+          "what": "Sin aceleración GPU: el 4K tarda lo suyo",
+          "impact": "un lote 4K puede tardar minutos por clip",
+          "severity": "leve"
+        }
+      ],
+      "cost": {
+        "kind": "gratis",
+        "paidKeyRequired": false,
+        "notes": "MIT, sin cuentas ni límites"
+      },
+      "difficulty": "principiante",
+      "verdict": "USAR",
+      "forWhom": "quien edita video por corte y busca frases sin tocar la línea de tiempo",
+      "captures": {
+        "install": {
+          "asset": "assets/repos/docly/docly_test1_terminal.png",
+          "naturalW": 1280,
+          "naturalH": 720,
+          "densityPct": 20.9
+        },
+        "result": {
+          "asset": "assets/repos/docly/docly_test2_result.png",
+          "naturalW": 1280,
+          "naturalH": 720,
+          "densityPct": 19.0
+        }
+      }
+    },
+    {
+      "name": "Shotly",
+      "repoUrl": "https://github.com/hanako-labs/shotly",
+      "docsUrl": "https://shotly.io/docs",
+      "stars": 3412,
+      "starsMeasuredAt": "2026-12-05",
+      "starsOcrVerified": false,
+      "license": "Apache-2.0",
+      "language": "TypeScript",
+      "oneLiner": "Generá capturas de producto para tu landing con un comando o una API",
+      "whatPeopleDo": [
+        "capturas de producto en serie para landings",
+        "imágenes OG automáticas de cada post",
+        "estados visuales A/B sin abrir Figma",
+        "actualizar capturas en cada deploy del CI"
+      ],
+      "requirements": "Node 20+ y una API key (la clave se pide en la web)",
+      "installSteps": [
+        {
+          "label": "instalá el CLI",
+          "command": "npm i -g @shotly/cli",
+          "outcome": "check"
+        },
+        {
+          "label": "logueate con tu API key",
+          "command": "shotly login --key SK-demo",
+          "outcome": "check"
+        },
+        {
+          "label": "generá la captura del HTML local",
+          "command": "shotly shot landing.html",
+          "outcome": "check"
+        },
+        {
+          "label": "pedila a 1080p con el plan gratis",
+          "command": "shotly shot landing.html --1080p",
+          "outcome": "fallo"
+        }
+      ],
+      "realTest": {
+        "input": "landing.html con 3 estados del producto",
+        "command": "shotly batch landing.html --estados 3",
+        "output": "3 PNG a 720p con marca de agua en 9,2 s"
+      },
+      "expectedResult": "3 capturas nítidas listas para la landing",
+      "observedResult": "3 capturas correctas a 720p, con marca de agua (plan gratis)",
+      "limitations": [
+        {
+          "what": "La resolución alta exige API key del plan pago",
+          "impact": "sin pagar, todo sale a 720p con marca de agua",
+          "severity": "media"
+        },
+        {
+          "what": "20 capturas por mes en el plan gratis",
+          "impact": "un sitio con 30 páginas rompe el cupo",
+          "severity": "media"
+        }
+      ],
+      "cost": {
+        "kind": "freemium",
+        "paidKeyRequired": true,
+        "notes": "plan gratis: 20/mes a 720p con marca; hi-res por suscripción"
+      },
+      "difficulty": "intermedio",
+      "verdict": "PROBAR",
+      "forWhom": "quien mantiene una landing y necesita capturas de producto en serie",
+      "captures": {
+        "install": {
+          "asset": "assets/repos/docly/docly_test1_terminal.png",
+          "naturalW": 1280,
+          "naturalH": 720,
+          "densityPct": 20.9
+        },
+        "result": {
+          "asset": "assets/repos/docly/docly_test2_result.png",
+          "naturalW": 1280,
+          "naturalH": 720,
+          "densityPct": 19.0
+        }
+      }
+    },
+    {
+      "name": "Deckly",
+      "repoUrl": "https://github.com/pixeldrifter/deckly",
+      "docsUrl": "https://deckly.readthedocs.io",
+      "stars": 15320,
+      "starsMeasuredAt": "2026-12-04",
+      "starsOcrVerified": false,
+      "license": "MIT",
+      "language": "Python",
+      "oneLiner": "Convertí un Markdown en una presentación lista para proyectar",
+      "whatPeopleDo": [
+        "charlas técnicas escritas en Markdown y exportadas a PDF",
+        "materiales de clase regenerados en cada commit",
+        "decks de propuesta comercial desde plantillas",
+        "apuntes de taller compartidos como diapositivas"
+      ],
+      "requirements": "Python 3.10+ (pipx recomendado); LaTeX para los temas",
+      "installSteps": [
+        {
+          "label": "instalá con pipx",
+          "command": "pipx install deckly",
+          "outcome": "check"
+        },
+        {
+          "label": "creá el deck de ejemplo",
+          "command": "deckly init charla.md",
+          "outcome": "check"
+        },
+        {
+          "label": "exportá a PDF con el tema académico",
+          "command": "deckly pdf charla.md --tema academico",
+          "outcome": "fallo"
+        }
+      ],
+      "realTest": {
+        "input": "charla.md de 40 diapositivas",
+        "command": "deckly pdf charla.md --tema academico",
+        "output": "PDF de 40 láminas en 11 s, fuentes sustituidas en 3"
+      },
+      "expectedResult": "un PDF de 40 láminas con la tipografía del tema",
+      "observedResult": "PDF completo en 11 s, pero 3 láminas con fuentes sustituidas",
+      "limitations": [
+        {
+          "what": "El tema académico rompe fuentes sin LaTeX local",
+          "impact": "láminas 12-14 salen con la fuente del sistema",
+          "severity": "grave"
+        },
+        {
+          "what": "v0.x: la API de temas cambia entre versiones",
+          "impact": "tus plantillas pueden romperse en cada update",
+          "severity": "media"
+        }
+      ],
+      "cost": {
+        "kind": "gratis",
+        "paidKeyRequired": false,
+        "notes": "MIT, corre 100 % local"
+      },
+      "difficulty": "intermedio",
+      "verdict": "ESPERAR",
+      "forWhom": "quien escribe charlas en Markdown y no exige tipografía perfecta",
+      "captures": {
+        "install": {
+          "asset": "assets/repos/docly/docly_test1_terminal.png",
+          "naturalW": 1280,
+          "naturalH": 720,
+          "densityPct": 20.9
+        },
+        "failure": {
+          "asset": "assets/repos/docly/docly_test3_corruptos.png",
+          "naturalW": 1280,
+          "naturalH": 720,
+          "densityPct": 18.6
+        }
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "bestUse": "cortar video buscando frases",
+      "risk": "casi nulo: solo mp4/mkv"
+    },
+    {
+      "bestUse": "capturas de producto en serie",
+      "risk": "lo bueno cuesta API key"
+    },
+    {
+      "bestUse": "charlas Markdown a PDF",
+      "risk": "tipografía rota sin LaTeX"
+    }
+  ],
+  "closing": {
+    "recommendation": "RipCut para usar hoy; Shotly si la landing lo justifica; a Deckly esperale la 1.0",
+    "nextAction": "instalá RipCut con el comando del pin y cortá tu primer video hoy"
+  }
+}

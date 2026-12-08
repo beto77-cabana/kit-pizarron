@@ -384,6 +384,11 @@ if __name__ == "__main__":
     if len(sys.argv) > 3 and sys.argv[3] == "--words":
         words = json.load(open(sys.argv[4]))
     data = json.load(open(src))
+    if data.get("format") == "herramientas-en-accion":
+        # Formato "herramientas-en-accion": generador propio del formato
+        # (L6: la corrección vive en el generador; mismo contrato de CLI).
+        import build_timeline_herramientas as bth
+        sys.exit(bth.run(data, words, dst))
     if data.get("format") != "repo-bajo-la-lupa":
         sys.exit(f"formato inesperado: {data.get('format')}")
     tl = build_episode(data, words)

@@ -18,8 +18,10 @@ entrada (`KIT_WORDS`, `KIT_MANIFEST`, `KIT_OUT`, `KIT_WAV`, …).
 | `ep2_medir_cajas.py` | Medición de centrado por píxeles de TODAS las cajas (diagramas, bandas, viñetas, cajas con título arriba, terminal, servidor). Exit 0 exigido. |
 | `ep2_qa_ep2.py` | QA completo por tandas con el control «v6 tinta centrada» por escena + OCR de beats + todos los controles de docs/QC.md. |
 | `ep2_fase5.sh` | Runner: montaje → medición → QA en tandas, con logs. |
-| `build_timeline.py` | **Formato repo-bajo-la-lupa**: genera el timeline del nuevo formato desde el `episode.json` de datos (opcional `--words script_words.json`). Auditoría de vivos/huecos incluida; serializa sin claves null (convención del kit). |
+| `build_timeline.py` | **Formato repo-bajo-la-lupa**: genera el timeline del nuevo formato desde el `episode.json` de datos (opcional `--words script_words.json`). Auditoría de vivos/huecos incluida; serializa sin claves null (convención del kit). Si el `episode.json` declara `format: "herramientas-en-accion"`, despacha a `build_timeline_herramientas.py` (mismo contrato de CLI). |
 | `qa_repo_bajo_la_lupa.py` | QA de entrada del formato nuevo: duración total y por escena, header al corte, veredicto válido, 3 pruebas con evidencia, densidad ≥ 12 %, vivos ≤ 6, huecos, safe area y sin rutas absolutas. |
+| `build_timeline_herramientas.py` | **Formato herramientas-en-accion** (3 herramientas por video, 12-16 min): genera el timeline desde el `episode.json` de datos con los beats del formato (hook con OutcomePreview, contexto, 3 herramientas con instalación/demo/limitación/veredicto, comparación, cierre). Marca `audioAnchored` según haya `--words` real o no; el círculo de estrellas SOLO se emite con OCR verificado. Auditoría de vivos/huecos incluida. |
+| `qa_herramientas_en_accion.py` | QA de entrada del formato herramientas-en-accion: exactamente 3 herramientas con repo/instalación/prueba/veredicto, ≥ 1 limitación por herramienta, nada presentado como gratis si requiere API key paga, cifras de estrellas con fecha, círculo solo con OCR, capturas legibles (densidad ≥ 12 %), vivos ≤ 6, huecos, duración 12-16 min, anclaje a audio real y manifest con hashes. |
 
 ## Datos de entrada/salida
 

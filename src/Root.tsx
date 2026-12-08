@@ -8,6 +8,13 @@ import {
   getScene as getRepoLupaScene,
 } from "../templates/repo-bajo-la-lupa/SceneView";
 import repoLupaTimeline from "../templates/repo-bajo-la-lupa/timeline_example.json";
+// Formato nuevo "herramientas-en-accion" (3 herramientas por video; los
+// formatos anteriores quedan congelados: esto NO los toca).
+import {
+  SceneView as HerramientasSceneView,
+  getScene as getHerramientasScene,
+} from "../templates/herramientas-en-accion/SceneView";
+import herramientasTimeline from "../templates/herramientas-en-accion/timeline_example.json";
 
 const FR = (id: string) => getScene(id).durationInFrames;
 
@@ -114,6 +121,70 @@ export const RemotionRoot: React.FC = () => {
         component={RepoLupaSceneView}
         defaultProps={{ sceneId: "veredicto" }}
         durationInFrames={getRepoLupaScene("veredicto").durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      {/* ---- Formato herramientas-en-accion: composiciones del ejemplo ---- */}
+      <Composition
+        id="HerramientasHook"
+        component={HerramientasSceneView}
+        defaultProps={{ sceneId: "hook" }}
+        durationInFrames={getHerramientasScene("hook").durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="HerramientasContexto"
+        component={HerramientasSceneView}
+        defaultProps={{ sceneId: "contexto" }}
+        durationInFrames={getHerramientasScene("contexto").durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="HerramientasH1"
+        component={HerramientasSceneView}
+        defaultProps={{ sceneId: "herramienta1" }}
+        durationInFrames={getHerramientasScene("herramienta1").durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="HerramientasH2"
+        component={HerramientasSceneView}
+        defaultProps={{ sceneId: "herramienta2" }}
+        durationInFrames={getHerramientasScene("herramienta2").durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="HerramientasH3"
+        component={HerramientasSceneView}
+        defaultProps={{ sceneId: "herramienta3" }}
+        durationInFrames={getHerramientasScene("herramienta3").durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="HerramientasComparacion"
+        component={HerramientasSceneView}
+        defaultProps={{ sceneId: "comparacion" }}
+        durationInFrames={getHerramientasScene("comparacion").durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="HerramientasCierre"
+        component={HerramientasSceneView}
+        defaultProps={{ sceneId: "cierre" }}
+        durationInFrames={getHerramientasScene("cierre").durationInFrames}
         fps={30}
         width={1920}
         height={1080}
